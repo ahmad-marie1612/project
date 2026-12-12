@@ -18,7 +18,7 @@ class OrderController extends Controller
             return response()->json(['message' => 'Order not found'], 404);
         }
 
-        $order->status = 'not pinned';
+        $order->status = 'preparing';
         $order->save();
         $order_2 = Order::create([
             'user_id' => $request->user()->id,

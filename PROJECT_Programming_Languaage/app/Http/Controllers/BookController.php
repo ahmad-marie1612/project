@@ -19,6 +19,7 @@ class BookController extends Controller
             'price' => 'required|Integer',
             'description' => 'required|string',
             'image' => 'nullable|string',
+            'name_type' => 'required|string',
         ]);
         $books = Book::create([
             'title' => $request['title'],
@@ -26,7 +27,7 @@ class BookController extends Controller
             'quantity' => $request['quantity'],
             'price' => $request['price'],
             // 'rating' => ,
-            'type_id' => type::where('name', $request['type_id'])->value('id'),
+            'type_id' => type::where('name_ar', $request['name_type'])->orWhere('name_en', $request['name_type'])->value('id'),
             'description' => $request['description'],
             'image' => $request['image'] ?? null,
         ]);

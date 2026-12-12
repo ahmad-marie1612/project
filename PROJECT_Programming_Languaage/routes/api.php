@@ -10,14 +10,14 @@ use Illuminate\Support\Facades\Route;
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
-Route::post('/login', [UserController::class, 'login']);
+Route::post('login', [UserController::class, 'login']);
 Route::post('register', [UserController::class, 'register']);
-Route::post('language', [UserController::class, 'language']);
-Route::post('add_book', [BookController::class, 'add_book']);
-Route::get('books', [BookController::class, 'get_books']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [UserController::class, 'logout']);
 });
+Route::post('language', [UserController::class, 'language']);
+Route::post('add_book', [BookController::class, 'add_book']);
+Route::get('books', [BookController::class, 'get_books']);
 Route::get('/search', [BookController::class, 'search']);
 Route::get('/book_type', [BookController::class, 'get_book_type']);
 Route::post('/add_favorite', [FavoriteController::class, 'add_favorite'])->middleware('auth:sanctum');
