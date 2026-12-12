@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->enum('status', ['preparing', 'sent', 'received'])->default('preparing');
+            $table->enum('status', ['not pinned', 'preparing', 'sent', 'received'])->default('not pinned');
             $table->enum('payment_status', ['unpaid', 'paid'])->default('unpaid');
-            $table->string('delivery_address');
-            $table->string('payment_info');
+            $table->string('delivery_address')->nullable();
+            $table->string('payment_info')->nullable();
             $table->decimal('total_price', 10, 2)->default(0);
             $table->timestamps();
         });

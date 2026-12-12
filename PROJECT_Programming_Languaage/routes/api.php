@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\BookController;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -9,3 +11,19 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 Route::post('/login', [UserController::class, 'login']);
+Route::post('register', [UserController::class, 'register']);
+Route::post('language', [UserController::class, 'language']);
+Route::post('add_book', [BookController::class, 'add_book']);
+Route::get('books', [BookController::class, 'get_books']);
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [UserController::class, 'logout']);
+});
+Route::get('/search', [BookController::class, 'search']);
+Route::get('/book_type', [BookController::class, 'get_book_type']);
+Route::post('/add_favorite', [FavoriteController::class, 'add_favorite'])->middleware('auth:sanctum');
+Route::get('/favorites', [FavoriteController::class, 'get_favorites'])->middleware('auth:sanctum');
+Route::post('/remove_favorite', [FavoriteController::class, 'remove_favorite'])->middleware('auth:sanctum');
+Route::get('/count_favorites', [FavoriteController::class, 'get_count_favorites']);
+Route::get('/types', [\App\Http\Controllers\TypeController::class, 'get_types']);
+Route::post('/add_order', [\App\Http\Controllers\OrderController::class, 'add_order'])->middleware('auth:sanctum');
+Route::post('/add_order_item', [\App\Http\Controllers\OrderController::class, 'add_order_item'])->middleware('auth:sanctum');

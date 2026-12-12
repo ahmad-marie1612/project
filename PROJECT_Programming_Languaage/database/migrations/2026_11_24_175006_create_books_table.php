@@ -20,6 +20,7 @@ return new class extends Migration
             $table->foreignId('type_id')->constrained()->cascadeOnDelete();
             $table->string('title');
             $table->string('author');
+            $table->integer('rating')->default(0);
             $table->unsignedInteger('quantity')->default(0);
             $table->decimal('price', 10, 2);
             $table->text('description')->nullable();
