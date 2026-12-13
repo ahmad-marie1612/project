@@ -3,6 +3,7 @@
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\OrderItemController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -25,5 +26,5 @@ Route::get('/favorites', [FavoriteController::class, 'get_favorites'])->middlewa
 Route::post('/remove_favorite', [FavoriteController::class, 'remove_favorite'])->middleware('auth:sanctum');
 Route::get('/count_favorites', [FavoriteController::class, 'get_count_favorites']);
 Route::get('/types', [\App\Http\Controllers\TypeController::class, 'get_types']);
-Route::post('/add_order', [\App\Http\Controllers\OrderController::class, 'add_order'])->middleware('auth:sanctum');
-Route::post('/add_order_item', [\App\Http\Controllers\OrderController::class, 'add_order_item'])->middleware('auth:sanctum');
+Route::post('/pin_order', [\App\Http\Controllers\OrderController::class, 'pin_order'])->middleware('auth:sanctum');
+Route::post('/add_order_item', [OrderItemController::class, 'add_order_item'])->middleware('auth:sanctum');

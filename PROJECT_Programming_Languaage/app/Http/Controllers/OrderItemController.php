@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\OrderItem;
 use Illuminate\Http\Request;
 
 class OrderItemController extends Controller
@@ -14,10 +15,14 @@ class OrderItemController extends Controller
             'quantity' => 'required|integer',
         ]);
 
-        $orderItem = \App\Models\OrderItem::create([
-            'order_id' => Order::latest()->first()->id,
+        $orderItem = OrderItem::create([
+            'order_id' => Order::where('user_id', $request->user()->id)
+                ->where('status', 'not pinned')
+                ->value('id'),
             'book_id' => $request['book_id'],
             'quantity' => $request['quantity'],
+            'price' =>  $request['quantity'] * \App\Models\Book::where('id', $request['book_id'])->value('price'),
+            'return_date' => '2026-12-13 10:26:31', //تاريخ ارجاع الكتاب
         ]);
 
         return response()->json([

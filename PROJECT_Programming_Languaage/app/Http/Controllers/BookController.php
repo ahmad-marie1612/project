@@ -52,7 +52,7 @@ class BookController extends Controller
     public function get_book_type(Request $request)
     {
         $type = $request->input('type');
-        $typeId = type::where('name', $type)->value('id');
+        $typeId = type::where('name_ar', $type)->orWhere('name_en', $type)->value('id');
         $books = Book::where('type_id', $typeId)->get();
         return response()->json($books);
     }
