@@ -23,7 +23,7 @@ Route::get('/search', [BookController::class, 'search']);
 Route::get('/book_type', [BookController::class, 'get_book_type']);
 Route::post('/add_favorite', [FavoriteController::class, 'add_favorite'])->middleware('auth:sanctum');
 Route::get('/favorites', [FavoriteController::class, 'get_favorites'])->middleware('auth:sanctum');
-Route::post('/remove_favorite', [FavoriteController::class, 'remove_favorite'])->middleware('auth:sanctum');
+Route::delete('/remove_favorite', [FavoriteController::class, 'remove_favorite'])->middleware('auth:sanctum');
 Route::get('/count_favorites', [FavoriteController::class, 'get_count_favorites']);
 Route::get('/types', [\App\Http\Controllers\TypeController::class, 'get_types']);
 Route::post('/pin_order', [\App\Http\Controllers\OrderController::class, 'pin_order'])->middleware('auth:sanctum');

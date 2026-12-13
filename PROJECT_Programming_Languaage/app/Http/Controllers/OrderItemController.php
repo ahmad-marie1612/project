@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Book;
 use App\Models\Order;
 use App\Models\OrderItem;
 use Illuminate\Http\Request;
@@ -13,21 +14,27 @@ class OrderItemController extends Controller
         $request->validate([
             'book_id' => 'required|integer',
             'quantity' => 'required|integer',
+            'return_date' => 'required|date',
         ]);
+        if ($request['return_date'] < now()->toDateString()) {
+            return response()->json([
+                'message' => 'Return date must be in the future',
+            ], 400);
+        } else {
+            $orderItem = OrderItem::create([
+                'order_id' => Order::where('user_id', $request->user()->id)
+                    ->where('status', 'not pinned')
+                    ->value('id'),
+                'book_id' => $request['book_id'],
+                'quantity' => $request['quantity'],
+                'price' =>  $request['quantity'] * Book::where('id', $request['book_id'])->value('price'),
+                'return_date' => $request['return_date'],
+            ]);
 
-        $orderItem = OrderItem::create([
-            'order_id' => Order::where('user_id', $request->user()->id)
-                ->where('status', 'not pinned')
-                ->value('id'),
-            'book_id' => $request['book_id'],
-            'quantity' => $request['quantity'],
-            'price' =>  $request['quantity'] * \App\Models\Book::where('id', $request['book_id'])->value('price'),
-            'return_date' => '2026-12-13 10:26:31', //تاريخ ارجاع الكتاب
-        ]);
-
-        return response()->json([
-            'message' => 'Order item added successfully',
-            'order_item' => $orderItem
-        ]);
+            return response()->json([
+                'message' => 'Order item added successfully',
+                'order_item' => $orderItem
+            ]);
+        }
     }
 }

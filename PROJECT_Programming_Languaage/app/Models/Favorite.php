@@ -8,6 +8,6 @@ class Favorite extends Model
 {
     protected $fillable = [
         'user_id',
-        'product_id',
+        'book_id',
     ];
 }

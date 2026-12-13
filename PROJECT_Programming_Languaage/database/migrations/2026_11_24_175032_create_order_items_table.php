@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('book_id')->constrained()->cascadeOnDelete();
             $table->unsignedInteger('quantity')->default(1);
             $table->decimal('price', 10, 2)->default(0);
-            $table->date('return_date')->default('2026-12-12'); //تاريخ ارجاع الكتاب
+            $table->date('return_date')->default(null);
             $table->timestamps();
         });
     }
