@@ -40,4 +40,44 @@ class OrderController extends Controller
             'order' => $order
         ]);
     }
+    public function get_items_orders_preparing(Request $request)
+    {
+        $order_items = [];
+        $order = Order::where('user_id', $request->user()->id)->where('status', 'preparing')->get();
+        foreach ($order as $ord) {
+            $order_item = OrderItem::where('order_id', $ord->id)->get();
+            $order_items = [...$order_items, ...$order_item]; //
+        }
+        return response()->json($order_items);
+    }
+    public function get_items_orders_send(Request $request)
+    {
+        $order_items = [];
+        $order = Order::where('user_id', $request->user()->id)->where('status', 'send')->get();
+        foreach ($order as $ord) {
+            $order_item = OrderItem::where('order_id', $ord->id)->get();
+            $order_items = [...$order_items, ...$order_item]; //
+        }
+        return response()->json($order_items);
+    }
+    public function get_items_orders_not_pinned(Request $request)
+    {
+        $order_items = [];
+        $order = Order::where('user_id', $request->user()->id)->where('status', 'not pinned')->get();
+        foreach ($order as $ord) {
+            $order_item = OrderItem::where('order_id', $ord->id)->get();
+            $order_items = [...$order_items, ...$order_item]; //
+        }
+        return response()->json($order_items);
+    }
+    public function get_items_orders_received(Request $request)
+    {
+        $order_items = [];
+        $order = Order::where('user_id', $request->user()->id)->where('status', 'received')->get();
+        foreach ($order as $ord) {
+            $order_item = OrderItem::where('order_id', $ord->id)->get();
+            $order_items = [...$order_items, ...$order_item]; //
+        }
+        return response()->json($order_items);
+    }
 }

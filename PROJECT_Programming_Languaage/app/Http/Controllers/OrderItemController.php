@@ -37,4 +37,12 @@ class OrderItemController extends Controller
             ]);
         }
     }
+    public function get_count_book_ordering(Request $request)
+    {
+        $count = OrderItem::whereHas('order', function ($query) use ($request) {
+            $query->where('user_id', $request->user()->id)->whereYear('created_at', now()->year)->whereMonth('created_at', now()->month);
+        })->count();
+
+        return response()->json(['count' => $count]);
+    }
 }

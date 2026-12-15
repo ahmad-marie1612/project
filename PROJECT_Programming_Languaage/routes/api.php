@@ -28,3 +28,8 @@ Route::get('/count_favorites', [FavoriteController::class, 'get_count_favorites'
 Route::get('/types', [\App\Http\Controllers\TypeController::class, 'get_types']);
 Route::post('/pin_order', [\App\Http\Controllers\OrderController::class, 'pin_order'])->middleware('auth:sanctum');
 Route::post('/add_order_item', [OrderItemController::class, 'add_order_item'])->middleware('auth:sanctum');
+Route::get('/order_items_1', [OrderItemController::class, 'get_items_orders_not_pinned'])->middleware('auth:sanctum');
+Route::get('/order_items_2', [OrderItemController::class, 'get_items_orders_preparing'])->middleware('auth:sanctum');
+Route::get('/order_items_3', [OrderItemController::class, 'get_items_orders_send'])->middleware('auth:sanctum');
+Route::get('/order_items_4', [OrderItemController::class, 'get_items_orders_received'])->middleware('auth:sanctum');
+Route::get('/count_book_ardering', [OrderItemController::class, 'get_count_book_ordering']);
