@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Book;
-use App\Models\type;
+use App\Models\Type;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -47,7 +47,7 @@ class DatabaseSeeder extends Seeder
 
         $typesByName = [];
         foreach ($categories as $category) {
-            $type = type::updateOrCreate(
+            $type = Type::updateOrCreate(
                 ['name_en' => $category['name_en']],
                 ['name_ar' => $category['name_ar']],
             );

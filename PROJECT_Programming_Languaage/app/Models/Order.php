@@ -12,6 +12,9 @@ class Order extends Model
         'quantity',
         'total_price',
         'status',
+        'payment_status',
+        'delivery_address',
+        'payment_info',
     ];
     public function user()
     {

@@ -11,7 +11,10 @@ class UserController extends Controller
 {
     public function language(Request $request)
     {
-        $lang = $request['lang'];
+        $lang = $request->validate([
+            'lang' => 'required|string|in:ar,en',
+        ])['lang'];
+
         return response()->json(['lang' => $lang]);
     }
     public function login(Request $request)
@@ -51,7 +54,7 @@ class UserController extends Controller
             'payment_info' => null,
             'total_price' => 0,
         ]);
-        return response()->json(['message' => ($request['lang'] === 'an') ? 'Register successful' : 'نجح تسجيل الدخول']);
+        return response()->json(['message' => ($request['lang'] === 'an') ? 'Register successful' : 'نجح التسجيل']);
     }
     public function logout(Request $request)
     {

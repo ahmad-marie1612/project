@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Favorite;
 use Illuminate\Http\Request;
-use Ramsey\Uuid\Type\Integer;
 
 class FavoriteController extends Controller
 {
@@ -14,7 +13,7 @@ class FavoriteController extends Controller
             'book_id' => 'required|integer',
         ]);
 
-        $favorite = Favorite::create([
+        $favorite = Favorite::firstOrCreate([
             'user_id' => $request->user()->id,
             'book_id' => $request['book_id'],
         ]);

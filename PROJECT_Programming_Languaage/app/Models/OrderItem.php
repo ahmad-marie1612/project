@@ -11,6 +11,7 @@ class OrderItem extends Model
         'book_id',
         'quantity',
         'price',
+        'return_date',
     ];
     public function order()
     {
